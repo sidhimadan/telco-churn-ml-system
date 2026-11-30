@@ -1,0 +1,268 @@
+{
+  "status": "recommended_pending_explicit_approval",
+  "model": "logistic_balanced",
+  "threshold": 0.3740078870345785,
+  "decision_policy": "threshold",
+  "positive_class": 1,
+  "comparison_rule": "probability >= threshold",
+  "validation_operating_point": {
+    "precision": 0.4561717352415027,
+    "recall": 0.9107142857142857,
+    "macro_f1": 0.6747109443685531,
+    "accuracy": 0.6884469696969697,
+    "tn": 472,
+    "fp": 304,
+    "fn": 25,
+    "tp": 255,
+    "flagged_customers": 559,
+    "flagged_percent": 52.93560606060606,
+    "validation_customers": 1056,
+    "threshold": 0.3740078870345785,
+    "decision_policy": "threshold",
+    "average_precision": 0.6314464884588431,
+    "roc_auc": 0.8448660714285715,
+    "brier_score": 0.17164840159422695,
+    "fp_cost_inr": 100.0,
+    "fn_cost_inr": 500.0,
+    "total_cost_inr": 42900.0,
+    "cost_per_customer_inr": 40.625,
+    "theoretical_threshold": 0.16666666666666666,
+    "objective": "minimum_cost",
+    "status": "feasible",
+    "reason": null,
+    "minimum_precision_constraint": null,
+    "model": "logistic_balanced",
+    "default_cost_inr": 48200.0,
+    "optimized_cost_inr": 42900.0,
+    "estimated_cost_reduction_inr": 5300.0,
+    "estimated_cost_reduction_percent": 10.995850622406639,
+    "change_fp": 82,
+    "change_fn": -27,
+    "change_recall": 0.09642857142857142,
+    "change_precision": -0.050494931425164036,
+    "change_flagged_customers": 109,
+    "change_flagged_percent": 10.321969696969695
+  },
+  "best_learned_ap": 0.6314464884588431,
+  "ap_tolerance": 0.01,
+  "eligible_models": [
+    "logistic_balanced",
+    "logistic_unweighted",
+    "forest_balanced",
+    "forest_unweighted"
+  ],
+  "runner_up": "logistic_unweighted",
+  "runner_up_cost_gap_inr": 200.0,
+  "selection_policy": "Exclude dummy/non-converged; AP within 0.01 of best learned; lowest estimated primary cost. Exact cost ties: logistic simplicity, lower Brier, higher macro F1, higher recall, model name.",
+  "tolerance_meaning": "Engineering convention, not statistical significance; no additional cost tolerance.",
+  "created_at_utc": "2026-11-30T17:04:35.876941+00:00",
+  "reproduction_command": "conda run -n telco-churn python -m src.threshold_analysis",
+  "python_version": "3.12.11",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "threadpoolctl": "3.8.0"
+  },
+  "model_configuration": {
+    "classifier": "LogisticRegression",
+    "effective_classifier_parameters": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 2000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "scale_numeric": true
+  },
+  "preprocessing": {
+    "cleaning": "Shared FeatureCleaner inside every pipeline; conditional zero-tenure TotalCharges fill.",
+    "numerical_features": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "numerical_imputation": "training median",
+    "categorical_features": [
+      "gender",
+      "SeniorCitizen",
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod"
+    ],
+    "categorical_imputation": "training most frequent",
+    "encoding": "OneHotEncoder(handle_unknown='ignore', sparse_output=False)",
+    "scaling": "StandardScaler for logistic regression only",
+    "remainder": "drop"
+  },
+  "feature_columns": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "random_state": 42,
+  "training_provenance": {
+    "dataset_file": "telco_churn.csv",
+    "dataset_sha256": "a0ea74c48c1063be89a73ce3fb868593604c0129f2bf581934f04983d728b3b5",
+    "partitions": {
+      "training": {
+        "records": 4930,
+        "class_counts": {
+          "0": 3622,
+          "1": 1308
+        },
+        "ordered_customer_id_sha256": "357b39753dbed13f954725e78d5992ad5c92ac060900793217becbb04d6d8cd4"
+      },
+      "validation": {
+        "records": 1056,
+        "class_counts": {
+          "0": 776,
+          "1": 280
+        },
+        "ordered_customer_id_sha256": "8054b0609b46f180971ca6dfd30176f7a466a95f90cdb9604edad143345c23c2"
+      },
+      "test": {
+        "records": 1057,
+        "class_counts": {
+          "0": 776,
+          "1": 281
+        },
+        "ordered_customer_id_sha256": "d5e32f5ec6361c0727bc7cf979df5e4480b1e86c42279ace42c4fb113d959f23"
+      }
+    }
+  },
+  "primary_cost_assumptions": {
+    "currency": "INR",
+    "false_positive": 100,
+    "false_negative": 500,
+    "true_positive": 0,
+    "true_negative": 0,
+    "formula": "Total cost = FP * FP cost + FN * FN cost; per-customer cost = total / validation records.",
+    "description": "Illustrative assumptions, not actual IBM/telecom financial data or measured savings/ROI."
+  },
+  "workload_definitions": {
+    "flagged_customers": "TP + FP",
+    "correctly_identified_churners": "TP",
+    "missed_churners": "FN",
+    "unnecessary_retention_alerts": "FP"
+  },
+  "theoretical_threshold_formula": "FP cost / (FP cost + FN cost)",
+  "theoretical_threshold_assumptions": "Calibrated conditional probabilities and the simplified binary cost structure; reference only for these uncalibrated models.",
+  "primary_theoretical_threshold": 0.16666666666666666,
+  "scenario_recommendations": [
+    {
+      "fp_cost_inr": 100,
+      "fn_cost_inr": 100,
+      "model": "logistic_balanced",
+      "threshold": 0.7745668487372414,
+      "decision_policy": "threshold",
+      "total_cost_inr": 19800.0,
+      "theoretical_threshold": 0.5
+    },
+    {
+      "fp_cost_inr": 100,
+      "fn_cost_inr": 200,
+      "model": "forest_balanced",
+      "threshold": 0.5152596523206111,
+      "decision_policy": "threshold",
+      "total_cost_inr": 30100.0,
+      "theoretical_threshold": 0.3333333333333333
+    },
+    {
+      "fp_cost_inr": 100,
+      "fn_cost_inr": 500,
+      "model": "logistic_balanced",
+      "threshold": 0.3740078870345785,
+      "decision_policy": "threshold",
+      "total_cost_inr": 42900.0,
+      "theoretical_threshold": 0.16666666666666666
+    },
+    {
+      "fp_cost_inr": 100,
+      "fn_cost_inr": 1000,
+      "model": "logistic_unweighted",
+      "threshold": 0.09737455427694428,
+      "decision_policy": "threshold",
+      "total_cost_inr": 51600.0,
+      "theoretical_threshold": 0.09090909090909091
+    }
+  ],
+  "threshold_rules": {
+    "candidates": "All unique scores plus 0, 0.5, 1, explicit flag-none policy; equal scores never separated.",
+    "flag_none": "Null threshold and explicit flag_none policy; no out-of-range production threshold.",
+    "macro_f1_ties": "Lowest primary cost, highest precision, highest threshold.",
+    "cost_ties": "Highest macro F1, highest recall, highest threshold.",
+    "constrained_recall_ties": "Lowest primary cost, highest precision, highest threshold.",
+    "minimum_precision": 0.5,
+    "metric_tie_absolute_tolerance": 1e-12,
+    "precision_constraint_scope": "Only the recall_with_minimum_precision objective; not a constraint on minimum-cost selection.",
+    "cost_ties_are_exact": true
+  },
+  "input_sha256": {
+    "results/validation_predictions.csv": "4fa4c7589525dec2703ae723c2ffe57d148eb191f798430ec0643926edefdcc5",
+    "results/training_run.json": "2e14b39c42fee96111ddf09e615051784c07f995333d9214f510d5176730ebe5"
+  },
+  "analysis_source_sha256": "8afc7a5ad1f474d1cb6da71fa0fcb3106b2d0de611e7a3bd6370c75c25d477de",
+  "provenance_note": "Phase 7 did not hash its CSV; current input hashes plus ID, label and metric checks establish Phase 8 consistency, not retroactive cryptographic proof.",
+  "subsequent_reconstruction": {
+    "permitted_in_this_phase": false,
+    "fit_partition": "original training only",
+    "verification": "Match saved effective parameters/versions and fingerprints; align validation probabilities by customerID; compare with rtol=0, atol=1e-12 before any final test evaluation.",
+    "training_plus_validation_refit": false
+  },
+  "safeguards": {
+    "models_retrained": false,
+    "test_predictors_prepared": false,
+    "test_predictors_transformed_or_scored": false,
+    "probability_calibration": false,
+    "production_artifacts_created": false,
+    "final_test_evaluation_requires_approval": true
+  },
+  "limitations": [
+    "All costs and cost reductions are hypothetical estimated misclassification costs, not measured savings, retention success or ROI.",
+    "Validation-selected costs are optimistic; no statistical superiority or deployment effectiveness is established.",
+    "Costs omit true-positive intervention cost, retention effectiveness and capacity constraints; none are invented.",
+    "No probabilities are calibrated; AP, ROC-AUC and Brier score do not change with threshold.",
+    "AP 0.01 tolerance is an engineering convention; the 100:500 primary scenario was fixed before observing results.",
+    "Sensitivity compares models within scenarios; costs across different assumptions are not like-for-like performance measures."
+  ]
+}
