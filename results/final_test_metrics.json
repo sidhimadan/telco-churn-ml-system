@@ -1,0 +1,179 @@
+{
+  "model": "logistic_balanced",
+  "model_version": "1.0.0",
+  "threshold_fixed_before_test": true,
+  "operating_points": [
+    {
+      "average_precision": 0.6591571764598431,
+      "roc_auc": 0.8448380232600798,
+      "precision": 0.45555555555555555,
+      "recall": 0.8754448398576512,
+      "macro_f1": 0.6724110807467927,
+      "accuracy": 0.6887417218543046,
+      "brier_score": 0.16285035169377024,
+      "threshold": 0.3740078870345785,
+      "confusion_matrix": [
+        [
+          482,
+          294
+        ],
+        [
+          35,
+          246
+        ]
+      ],
+      "tn": 482,
+      "fp": 294,
+      "fn": 35,
+      "tp": 246,
+      "operating_point": "locked_threshold",
+      "customers": 1057,
+      "flagged_customers": 540,
+      "flagged_percent": 51.0879848628193,
+      "total_cost_inr": 46900,
+      "cost_per_customer_inr": 44.370860927152314
+    },
+    {
+      "average_precision": 0.6591571764598431,
+      "roc_auc": 0.8448380232600798,
+      "precision": 0.5177304964539007,
+      "recall": 0.7793594306049823,
+      "macro_f1": 0.7167533043197937,
+      "accuracy": 0.7483443708609272,
+      "brier_score": 0.16285035169377024,
+      "threshold": 0.5,
+      "confusion_matrix": [
+        [
+          572,
+          204
+        ],
+        [
+          62,
+          219
+        ]
+      ],
+      "tn": 572,
+      "fp": 204,
+      "fn": 62,
+      "tp": 219,
+      "operating_point": "reference_0.5",
+      "customers": 1057,
+      "flagged_customers": 423,
+      "flagged_percent": 40.01892147587512,
+      "total_cost_inr": 51400,
+      "cost_per_customer_inr": 48.62819299905393
+    }
+  ],
+  "cost_and_workload_comparison": {
+    "definition": "Signed changes are locked minus default; reductions are default minus locked. All costs are hypothetical.",
+    "cost_difference_inr": -4500,
+    "cost_difference_percent_of_default": -8.754863813229573,
+    "estimated_cost_reduction_inr": 4500,
+    "estimated_cost_reduction_percent": 8.754863813229573,
+    "change_missed_churners": -27,
+    "change_unnecessary_alerts": 90,
+    "change_flagged_customers": 117,
+    "change_flagged_percentage_points": 11.06906338694418
+  },
+  "validation_vs_test": {
+    "average_precision": {
+      "validation": 0.6314464884588431,
+      "test": 0.6591571764598431,
+      "test_minus_validation": 0.02771068800099996
+    },
+    "roc_auc": {
+      "validation": 0.8448660714285715,
+      "test": 0.8448380232600798,
+      "test_minus_validation": -2.8048168491667802e-05
+    },
+    "brier_score": {
+      "validation": 0.17164840159422695,
+      "test": 0.16285035169377024,
+      "test_minus_validation": -0.008798049900456711
+    },
+    "precision": {
+      "validation": 0.4561717352415027,
+      "test": 0.45555555555555555,
+      "test_minus_validation": -0.0006161796859471269
+    },
+    "recall": {
+      "validation": 0.9107142857142857,
+      "test": 0.8754448398576512,
+      "test_minus_validation": -0.035269445856634496
+    },
+    "macro_f1": {
+      "validation": 0.6747109443685531,
+      "test": 0.6724110807467927,
+      "test_minus_validation": -0.0022998636217603785
+    },
+    "accuracy": {
+      "validation": 0.6884469696969697,
+      "test": 0.6887417218543046,
+      "test_minus_validation": 0.0002947521573348766
+    },
+    "flagged_percent": {
+      "validation": 52.93560606060606,
+      "test": 51.0879848628193,
+      "test_minus_validation": -1.847621197786765
+    },
+    "cost_per_customer_inr": {
+      "validation": 40.625,
+      "test": 44.370860927152314,
+      "test_minus_validation": 3.7458609271523144
+    }
+  },
+  "provenance": {
+    "status": "passed",
+    "dataset_and_partitions": {
+      "dataset_file": "telco_churn.csv",
+      "dataset_sha256": "a0ea74c48c1063be89a73ce3fb868593604c0129f2bf581934f04983d728b3b5",
+      "partitions": {
+        "training": {
+          "records": 4930,
+          "class_counts": {
+            "0": 3622,
+            "1": 1308
+          },
+          "ordered_customer_id_sha256": "357b39753dbed13f954725e78d5992ad5c92ac060900793217becbb04d6d8cd4"
+        },
+        "validation": {
+          "records": 1056,
+          "class_counts": {
+            "0": 776,
+            "1": 280
+          },
+          "ordered_customer_id_sha256": "8054b0609b46f180971ca6dfd30176f7a466a95f90cdb9604edad143345c23c2"
+        },
+        "test": {
+          "records": 1057,
+          "class_counts": {
+            "0": 776,
+            "1": 281
+          },
+          "ordered_customer_id_sha256": "d5e32f5ec6361c0727bc7cf979df5e4480b1e86c42279ace42c4fb113d959f23"
+        }
+      }
+    },
+    "balanced_class_weights": {
+      "0": 0.680563224737714,
+      "1": 1.8845565749235473
+    },
+    "accepted_input_sha256": {
+      "results/selected_configuration.json": "61229b1be27e5f2c4a5bb1c4557179a6458deda4e4f46c01b8d5eb4bdce106d4",
+      "results/training_run.json": "2e14b39c42fee96111ddf09e615051784c07f995333d9214f510d5176730ebe5",
+      "results/validation_predictions.csv": "4fa4c7589525dec2703ae723c2ffe57d148eb191f798430ec0643926edefdcc5",
+      "results/validation_comparison.csv": "6f1fb02f0d8a6ee739407f616e848d6dc8c19cc08965bc77d71482093745ab9a",
+      "results/class_weight_comparison.csv": "cd1c90d2bfc409db1192c54f3cf9758e017d5ad8a01ac203b9813277ad50b81f",
+      "results/threshold_search.csv": "35b838908a14014c5785f712141b77c7d4b1f22665e4c6055e36ab17b0b459ac",
+      "results/threshold_comparison.csv": "63c707e5299da8a7d401e3ed001f33e08fac3174fca58aec73b7dbdb516edb52",
+      "results/cost_sensitivity.csv": "097525e9f1b46f8646130af3d2079f1d028d1be776a7a9c8ad83d07c27f86609"
+    },
+    "environment_matched": true,
+    "accepted_sources_matched": true,
+    "hash_note": "Selection pins the training record and prediction CSV. Other reference-file hashes are captured for this run, not retroactive Phase 7 hashes."
+  },
+  "warnings": [],
+  "interpretation": "Descriptive single-split comparison with sampling variability; no test-driven selection or statistical superiority claim.",
+  "cost_limitation": "Illustrative misclassification costs, not measured savings, intervention effectiveness or ROI.",
+  "probability_limitation": "Uncalibrated class-weighted churn probability scores, not verified individual real-world risks."
+}

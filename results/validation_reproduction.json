@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "customers": 1056,
+  "customer_ids_aligned": true,
+  "labels_matched": true,
+  "rtol": 0,
+  "atol": 1e-12,
+  "maximum_absolute_probability_difference": 0.0,
+  "mean_absolute_probability_difference": 0.0,
+  "classifications_changed": 0,
+  "threshold": 0.3740078870345785,
+  "reproduced_metrics": {
+    "average_precision": 0.6314464884588431,
+    "roc_auc": 0.8448660714285715,
+    "precision": 0.4561717352415027,
+    "recall": 0.9107142857142857,
+    "macro_f1": 0.6747109443685531,
+    "accuracy": 0.6884469696969697,
+    "brier_score": 0.17164840159422695,
+    "threshold": 0.3740078870345785,
+    "confusion_matrix": [
+      [
+        472,
+        304
+      ],
+      [
+        25,
+        255
+      ]
+    ],
+    "tn": 472,
+    "fp": 304,
+    "fn": 25,
+    "tp": 255,
+    "operating_point": "locked_threshold",
+    "customers": 1056,
+    "flagged_customers": 559,
+    "flagged_percent": 52.93560606060606,
+    "total_cost_inr": 42900,
+    "cost_per_customer_inr": 40.625
+  },
+  "test_predictors_prepared_before_gate": false,
+  "reconstruction": {
+    "training_seconds": 0.6816089999920223,
+    "validation_prediction_seconds": 0.0985152919893153,
+    "converged": true,
+    "warnings": []
+  }
+}

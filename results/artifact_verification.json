@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "artifact_sha256": "adc9d0bc716f9a23fdb60e8d42b86c5c875647ee17646cb7fc8f9e02fc321275",
+  "artifact_size_bytes": 2701,
+  "metadata_sha256": "35e27cf569d73004bebaddc6e2d8350d07b4e5fd9cb3ff55432ee0191e9a8b75",
+  "rtol": 0,
+  "atol": 1e-12,
+  "current_process_round_trip": {
+    "validation": {
+      "records": 1056,
+      "maximum_absolute_probability_difference": 0.0,
+      "mean_absolute_probability_difference": 0.0,
+      "classifications_changed": 0
+    },
+    "test": {
+      "records": 1057,
+      "maximum_absolute_probability_difference": 0.0,
+      "mean_absolute_probability_difference": 0.0,
+      "classifications_changed": 0
+    },
+    "synthetic": {
+      "records": 4,
+      "maximum_absolute_probability_difference": 0.0,
+      "mean_absolute_probability_difference": 0.0,
+      "classifications_changed": 0
+    }
+  },
+  "current_process_synthetic": {
+    "status": "passed",
+    "model": "logistic_balanced",
+    "model_version": "1.0.0",
+    "artifact_sha256": "adc9d0bc716f9a23fdb60e8d42b86c5c875647ee17646cb7fc8f9e02fc321275",
+    "checksum_verified_before_loading": true,
+    "synthetic_records": 4,
+    "probabilities": [
+      0.460250178132792,
+      0.47907667314556557,
+      0.5573834432101056,
+      0.0018865320478421352
+    ],
+    "classifications": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "threshold": 0.3740078870345785,
+    "transformed_feature_count": 46,
+    "fitted_parameters_unchanged": true,
+    "requires_training_dataset": false,
+    "requires_saved_predictions": false,
+    "fitting_performed": false,
+    "warnings": [],
+    "security_note": "SHA-256 establishes integrity, not authenticity. Only load trusted joblib files."
+  },
+  "fresh_process_synthetic": {
+    "status": "passed",
+    "model": "logistic_balanced",
+    "model_version": "1.0.0",
+    "artifact_sha256": "adc9d0bc716f9a23fdb60e8d42b86c5c875647ee17646cb7fc8f9e02fc321275",
+    "checksum_verified_before_loading": true,
+    "synthetic_records": 4,
+    "probabilities": [
+      0.460250178132792,
+      0.47907667314556557,
+      0.5573834432101056,
+      0.0018865320478421352
+    ],
+    "classifications": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "threshold": 0.3740078870345785,
+    "transformed_feature_count": 46,
+    "fitted_parameters_unchanged": true,
+    "requires_training_dataset": false,
+    "requires_saved_predictions": false,
+    "fitting_performed": false,
+    "warnings": [],
+    "security_note": "SHA-256 establishes integrity, not authenticity. Only load trusted joblib files."
+  },
+  "fresh_process_maximum_absolute_probability_difference": 0.0,
+  "fresh_process_mean_absolute_probability_difference": 0.0,
+  "fitted_pipeline_state_unchanged": true,
+  "serialized_without_additional_fit": true,
+  "verification_command": "conda run -n telco-churn python -m src.verify_artifact"
+}
