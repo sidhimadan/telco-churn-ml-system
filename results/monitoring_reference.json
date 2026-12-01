@@ -1,0 +1,791 @@
+{
+  "schema_version": 1,
+  "sample_size": 4930,
+  "model": "logistic_balanced",
+  "model_version": "1.0.0",
+  "artifact_sha256": "adc9d0bc716f9a23fdb60e8d42b86c5c875647ee17646cb7fc8f9e02fc321275",
+  "threshold": 0.3740078870345785,
+  "feature_columns": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "dataset_sha256": "a0ea74c48c1063be89a73ce3fb868593604c0129f2bf581934f04983d728b3b5",
+  "training_partition": {
+    "records": 4930,
+    "class_counts": {
+      "0": 3622,
+      "1": 1308
+    },
+    "ordered_customer_id_sha256": "357b39753dbed13f954725e78d5992ad5c92ac060900793217becbb04d6d8cd4"
+  },
+  "features": {
+    "tenure": {
+      "definition": {
+        "kind": "quantile",
+        "cut_points": [
+          2.0,
+          6.0,
+          12.0,
+          19.600000000000136,
+          29.0,
+          40.0,
+          50.29999999999973,
+          61.0,
+          69.0
+        ],
+        "outer_boundaries": [
+          null,
+          null
+        ],
+        "outer_meaning": "negative and positive infinity",
+        "intervals": "right-closed: values equal to a cut point enter the lower bin",
+        "quantile_method": "linear",
+        "missing_bucket": true
+      },
+      "counts": [
+        602,
+        428,
+        507,
+        435,
+        523,
+        495,
+        461,
+        523,
+        477,
+        479,
+        0
+      ],
+      "proportions": [
+        0.12210953346855984,
+        0.08681541582150101,
+        0.1028397565922921,
+        0.08823529411764706,
+        0.10608519269776877,
+        0.10040567951318459,
+        0.09350912778904666,
+        0.10608519269776877,
+        0.09675456389452333,
+        0.09716024340770792,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "MonthlyCharges": {
+      "definition": {
+        "kind": "quantile",
+        "cut_points": [
+          20.05,
+          25.1,
+          45.55,
+          58.93000000000001,
+          70.57499999999999,
+          79.35,
+          85.76499999999999,
+          94.45,
+          103.25
+        ],
+        "outer_boundaries": [
+          null,
+          null
+        ],
+        "outer_meaning": "negative and positive infinity",
+        "intervals": "right-closed: values equal to a cut point enter the lower bin",
+        "quantile_method": "linear",
+        "missing_bucket": true
+      },
+      "counts": [
+        494,
+        501,
+        487,
+        490,
+        493,
+        497,
+        489,
+        495,
+        492,
+        492,
+        0
+      ],
+      "proportions": [
+        0.10020283975659229,
+        0.10162271805273834,
+        0.09878296146044625,
+        0.09939148073022312,
+        0.1,
+        0.10081135902636917,
+        0.09918864097363084,
+        0.10040567951318459,
+        0.0997971602434077,
+        0.0997971602434077,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "TotalCharges": {
+      "definition": {
+        "kind": "quantile",
+        "cut_points": [
+          84.5,
+          267.35,
+          544.97,
+          929.26,
+          1387.4,
+          2083.0099999999998,
+          3218.2799999999993,
+          4520.410000000002,
+          6038.965000000002
+        ],
+        "outer_boundaries": [
+          null,
+          null
+        ],
+        "outer_meaning": "negative and positive infinity",
+        "intervals": "right-closed: values equal to a cut point enter the lower bin",
+        "quantile_method": "linear",
+        "missing_bucket": true
+      },
+      "counts": [
+        495,
+        492,
+        492,
+        493,
+        493,
+        493,
+        493,
+        493,
+        493,
+        493,
+        0
+      ],
+      "proportions": [
+        0.10040567951318459,
+        0.0997971602434077,
+        0.0997971602434077,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 7,
+      "raw_missing_rate": 0.0014198782961460446,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "gender": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "Female",
+          "Male"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        2452,
+        2478,
+        0,
+        0
+      ],
+      "proportions": [
+        0.4973630831643002,
+        0.5026369168356998,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "SeniorCitizen": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "0",
+          "1"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        4136,
+        794,
+        0,
+        0
+      ],
+      "proportions": [
+        0.8389452332657201,
+        0.16105476673427993,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "Partner": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        2558,
+        2372,
+        0,
+        0
+      ],
+      "proportions": [
+        0.5188640973630831,
+        0.48113590263691686,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "Dependents": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        3463,
+        1467,
+        0,
+        0
+      ],
+      "proportions": [
+        0.7024340770791075,
+        0.2975659229208925,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "PhoneService": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        496,
+        4434,
+        0,
+        0
+      ],
+      "proportions": [
+        0.10060851926977687,
+        0.8993914807302231,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "MultipleLines": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "No phone service",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        2347,
+        496,
+        2087,
+        0,
+        0
+      ],
+      "proportions": [
+        0.47606490872210955,
+        0.10060851926977687,
+        0.4233265720081136,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "InternetService": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "DSL",
+          "Fiber optic",
+          "No"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        1685,
+        2177,
+        1068,
+        0,
+        0
+      ],
+      "proportions": [
+        0.34178498985801214,
+        0.4415821501014199,
+        0.21663286004056795,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "OnlineSecurity": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        2439,
+        1068,
+        1423,
+        0,
+        0
+      ],
+      "proportions": [
+        0.4947261663286004,
+        0.21663286004056795,
+        0.28864097363083163,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "OnlineBackup": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        2142,
+        1068,
+        1720,
+        0,
+        0
+      ],
+      "proportions": [
+        0.43448275862068964,
+        0.21663286004056795,
+        0.3488843813387424,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "DeviceProtection": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        2140,
+        1068,
+        1722,
+        0,
+        0
+      ],
+      "proportions": [
+        0.4340770791075051,
+        0.21663286004056795,
+        0.349290060851927,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "TechSupport": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        2411,
+        1068,
+        1451,
+        0,
+        0
+      ],
+      "proportions": [
+        0.48904665314401624,
+        0.21663286004056795,
+        0.29432048681541584,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "StreamingTV": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        1921,
+        1068,
+        1941,
+        0,
+        0
+      ],
+      "proportions": [
+        0.3896551724137931,
+        0.21663286004056795,
+        0.3937119675456389,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "StreamingMovies": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        1931,
+        1068,
+        1931,
+        0,
+        0
+      ],
+      "proportions": [
+        0.39168356997971604,
+        0.21663286004056795,
+        0.39168356997971604,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "Contract": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "Month-to-month",
+          "One year",
+          "Two year"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        2704,
+        1034,
+        1192,
+        0,
+        0
+      ],
+      "proportions": [
+        0.5484787018255578,
+        0.20973630831643003,
+        0.24178498985801217,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "PaperlessBilling": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "No",
+          "Yes"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        2010,
+        2920,
+        0,
+        0
+      ],
+      "proportions": [
+        0.4077079107505071,
+        0.592292089249493,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    },
+    "PaymentMethod": {
+      "definition": {
+        "kind": "categorical",
+        "categories": [
+          "Bank transfer (automatic)",
+          "Credit card (automatic)",
+          "Electronic check",
+          "Mailed check"
+        ],
+        "extra_buckets": [
+          "missing",
+          "unseen"
+        ]
+      },
+      "counts": [
+        1086,
+        1067,
+        1654,
+        1123,
+        0,
+        0
+      ],
+      "proportions": [
+        0.22028397565922922,
+        0.21643002028397565,
+        0.3354969574036511,
+        0.227789046653144,
+        0.0,
+        0.0
+      ],
+      "denominator": 4930,
+      "raw_missing_count": 0,
+      "raw_missing_rate": 0.0,
+      "cleaned_missing_count": 0,
+      "cleaned_missing_rate": 0.0
+    }
+  },
+  "conditional_totalcharges_fills": 7,
+  "predictions": {
+    "definition": {
+      "kind": "quantile",
+      "cut_points": [
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6000000000000001,
+        0.7000000000000001,
+        0.8,
+        0.9
+      ],
+      "outer_boundaries": [
+        0.0,
+        1.0
+      ],
+      "intervals": "right-closed",
+      "missing_bucket": true
+    },
+    "counts": [
+      1136,
+      536,
+      423,
+      412,
+      384,
+      389,
+      414,
+      504,
+      652,
+      80,
+      0
+    ],
+    "proportions": [
+      0.2304259634888438,
+      0.10872210953346856,
+      0.08580121703853956,
+      0.08356997971602434,
+      0.07789046653144016,
+      0.07890466531440163,
+      0.08397565922920892,
+      0.10223123732251521,
+      0.13225152129817444,
+      0.016227180527383367,
+      0.0
+    ],
+    "denominator": 4930,
+    "mean_score": 0.41399405765931285,
+    "median_score": 0.3895197398538979,
+    "flagged_count": 2544,
+    "flagged_rate": 0.5160243407707911
+  },
+  "method": {
+    "psi_epsilon": 1e-06,
+    "smoothing": "Add epsilon to aligned proportions and renormalize.",
+    "feature_view": "Deterministic cleaning only, before learned imputation or scaling.",
+    "ks": "Two-sided descriptive statistic only; exact reference observations remain in memory.",
+    "later_ks": "Reload the verified original training population; histogram bins cannot recover exact KS.",
+    "score_bins": "Fixed deciles across [0, 1], defined before examining scenarios."
+  },
+  "environment": {
+    "python": "3.12.11",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2"
+    }
+  }
+}
