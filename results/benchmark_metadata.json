@@ -1,0 +1,209 @@
+{
+  "execution_status": "complete",
+  "started_at_utc": "2026-12-01T14:56:13.843673+00:00",
+  "reproduction_command": "conda run -n telco-churn python -m serving.benchmark",
+  "environment": {
+    "python": "3.12.11",
+    "packages": {
+      "httpx": "0.29.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "fastapi": "0.165.0",
+      "pydantic": "2.14.4",
+      "starlette": "1.10.0",
+      "uvicorn": "0.55.0",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "threadpoolctl": "3.8.0"
+    },
+    "operating_system": {
+      "system": "Darwin",
+      "release": "25.6.0"
+    },
+    "processor": "i386",
+    "architecture": "x86_64",
+    "logical_cpu_count": 8,
+    "physical_cpu_count": 8,
+    "total_memory_bytes": 8589934592,
+    "available_memory_bytes_at_start": 440819712,
+    "native_thread_settings": "Inherited, not modified; no CPU utilization measurement was performed."
+  },
+  "artifact": {
+    "model": "logistic_balanced",
+    "model_version": "1.0.0",
+    "threshold": 0.3740078870345785,
+    "size_bytes": 2701,
+    "sha256": "adc9d0bc716f9a23fdb60e8d42b86c5c875647ee17646cb7fc8f9e02fc321275"
+  },
+  "configuration": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "workers": 1,
+    "reload": false,
+    "scenario_order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "concurrency": [
+      1,
+      5,
+      10
+    ],
+    "warmup_requests_per_scenario": 50,
+    "measured_requests_per_scenario": 1000,
+    "overall_request_deadline_seconds": 10.0,
+    "deadline_is_production_sla": false,
+    "httpx_phase_timeout_seconds": 10.0,
+    "http_version": "HTTP/1.1",
+    "connection_policy": "Fresh pool per scenario, reused for warm-up and measurement; both connection limits equal concurrency, no keepalive expiry.",
+    "automatic_retries": false,
+    "environment_proxies": false,
+    "follow_redirects": false,
+    "logging": "Existing application logging enabled; Uvicorn access logs disabled. Server stdout/stderr use a temporary file removed after shutdown."
+  },
+  "workload": {
+    "handwritten_profiles": 10,
+    "cycle_length": 20,
+    "ordinary_requests_per_scenario": 900,
+    "missing_value_requests_per_scenario": 50,
+    "unseen_category_requests_per_scenario": 50,
+    "mapping": "request_index modulo 20; slots 0-17 ordinary, 18 missing, 19 unseen. Same mapping in all scenarios.",
+    "measured_sequence_sha256": "bbf296a0943a7fa7021d97b05c177630f830a60e030321a794ab734534d7cfc7",
+    "fingerprint_method": "SHA-256 of compact, sorted-key JSON for the 1000 logical payloads; no payloads saved.",
+    "customer_identifiers_included": false,
+    "real_customer_records_accessed": false
+  },
+  "measurement": {
+    "request_latency": "perf_counter immediately before client.post until complete body retrieval or failure; includes client serialization and pool acquisition, excludes benchmark queue wait and subsequent response validation.",
+    "phase_elapsed": "Before worker dispatch until all outcomes and response validations complete; excludes warm-up, startup, result writing and plotting.",
+    "percentiles": "Valid successful responses only; numpy.percentile(method='linear'). Failed durations summarized separately.",
+    "standard_deviation": "Population, ddof=0",
+    "latency_unit": "milliseconds",
+    "scaling_efficiency": "Throughput speedup / concurrency * 100; not CPU utilization."
+  },
+  "warmup_results": [
+    {
+      "scenario": "A",
+      "concurrency": 1,
+      "attempted_requests": 50,
+      "successful_requests": 50,
+      "failed_requests": 0,
+      "timeout_count": 0,
+      "http_status_distribution_json": "{\"200\": 50}",
+      "failure_categories_json": "{}"
+    },
+    {
+      "scenario": "B",
+      "concurrency": 5,
+      "attempted_requests": 50,
+      "successful_requests": 50,
+      "failed_requests": 0,
+      "timeout_count": 0,
+      "http_status_distribution_json": "{\"200\": 50}",
+      "failure_categories_json": "{}"
+    },
+    {
+      "scenario": "C",
+      "concurrency": 10,
+      "attempted_requests": 50,
+      "successful_requests": 50,
+      "failed_requests": 0,
+      "timeout_count": 0,
+      "http_status_distribution_json": "{\"200\": 50}",
+      "failure_categories_json": "{}"
+    }
+  ],
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "readiness_poll_interval_seconds": 0.1,
+    "startup_readiness_seconds": 4.421565708005801,
+    "shutdown": {
+      "exit_code": 0,
+      "process_stopped": true,
+      "forced_kill": false,
+      "listener_closed": true
+    },
+    "owned_listen_confirmed": true,
+    "ready_log_events": 1
+  },
+  "protected_files_before_sha256": {
+    ".gitignore": "70d2c4b2b4cb4d3e9f1b8e276acf09eb8161efbdaa10ccba787593e55fcb92ff",
+    ".vscode/settings.json": "fb68765dabb197cac60376c803ac61894961b835ca8760705eb89a09e2177551",
+    "README.md": "28ea303b4664bb7de23f7e0d6d3cae3b809509955f74f4452186c14e943dba8f",
+    "artifacts/model_metadata.json": "35e27cf569d73004bebaddc6e2d8350d07b4e5fd9cb3ff55432ee0191e9a8b75",
+    "artifacts/model_pipeline.joblib": "adc9d0bc716f9a23fdb60e8d42b86c5c875647ee17646cb7fc8f9e02fc321275",
+    "data/fetch_data.py": "a2eba9196855e159f8dac1590f97be934a67289e68aa2ef0cb265d9d34f0d9b7",
+    "notebooks/01_exploratory_analysis.ipynb": "7c1b41729a0bbd8e30afdafb6d4ed835f1c2c7ee520b672d282473c1011158c7",
+    "requirements.txt": "093e2c887f9ffef8f397779b53706ee21d18a97118198ae6b3096c07fdf882be",
+    "results/artifact_verification.json": "9e1ac64d38a1943ff851ec64bf18ec4d3e23bc1acfbbfbb2146d3e28c3e48d2d",
+    "results/class_weight_comparison.csv": "cd1c90d2bfc409db1192c54f3cf9758e017d5ad8a01ac203b9813277ad50b81f",
+    "results/cost_sensitivity.csv": "097525e9f1b46f8646130af3d2079f1d028d1be776a7a9c8ad83d07c27f86609",
+    "results/figures/test_confusion_matrices.png": "2c327712594a57bee3216e651960ebcc843c12cf20a7303e52071273673066cc",
+    "results/figures/test_precision_recall_roc_curves.png": "5c1baa4e7842daffface63ef6b8d8a0b6bc6ce5c1b256c33bf87563481db1373",
+    "results/figures/training_categorical_churn_rates_selected.png": "d3e22713fd143d22c339fc1e4c94fdce816f66d41e8e7d3e57b0c5603a942383",
+    "results/figures/training_numerical_by_churn.png": "eba546ef3d81fd23326dcceff2e8f3b5e084603f2958061c83163418cd554820",
+    "results/figures/training_numerical_correlations.png": "1f46dbe1483f4727e5faedf31b2d2527bb2d3687b4c61ca30afba101ef4a3b12",
+    "results/figures/training_numerical_distributions.png": "70ea22b4c8a3f0b9a401fa27af7592cea3c61d8b4b2d69f8795326bb3f9387ee",
+    "results/figures/training_target_distribution.png": "7f2dccc8aedfd1a99d4e5bf9075fb17597859dbbae2dfa5e1cc6ace9734bc663",
+    "results/figures/validation_business_cost_vs_threshold.png": "b633045c826a39203cc0209ec4d59f26be4bac2554557139962538f3d87afbe4",
+    "results/figures/validation_confusion_matrices.png": "2e13175388c0afa3461eb4da61eecddba30d284888adb036c7cebd161bfbe76b",
+    "results/figures/validation_cost_sensitivity.png": "0922d8db930104a0dd22474a123d435d1edc8c50d99668c4f73b67d80a6db4f8",
+    "results/figures/validation_precision_recall_curves.png": "a9900853f21a9252aadee1f5c23183244c1a385df7b847db18893e7697c6ab7d",
+    "results/figures/validation_roc_curves.png": "66b91e7a8a7dc70c4e497da3a0a0c93d6c4a85dd3194eed3a104c61d77778adb",
+    "results/figures/validation_selected_threshold_confusion_matrices.png": "e3026e8d9323fce17056c673a88a06df9375912f240e4172ee291cb24de09da2",
+    "results/figures/validation_threshold_metrics.png": "f95bcab79d8ab177b653ee587c863a85e390d8d927e09e7020e039f910337cc0",
+    "results/final_test_metrics.json": "0345536d96e64189d40c34c4368823f04f2773dc27b89ee7e6fb2b0479141709",
+    "results/selected_configuration.json": "61229b1be27e5f2c4a5bb1c4557179a6458deda4e4f46c01b8d5eb4bdce106d4",
+    "results/test_predictions.csv": "376730c3411e53508f90063be8628881a02cf88ae235a94fa9f112edd5c50ebd",
+    "results/test_threshold_comparison.csv": "39be8ee482e20a0ead3e14a24e25acb10eb17316f4dbac80a4ed3f911f655e54",
+    "results/threshold_comparison.csv": "63c707e5299da8a7d401e3ed001f33e08fac3174fca58aec73b7dbdb516edb52",
+    "results/threshold_search.csv": "35b838908a14014c5785f712141b77c7d4b1f22665e4c6055e36ab17b0b459ac",
+    "results/training_run.json": "2e14b39c42fee96111ddf09e615051784c07f995333d9214f510d5176730ebe5",
+    "results/validation_comparison.csv": "6f1fb02f0d8a6ee739407f616e848d6dc8c19cc08965bc77d71482093745ab9a",
+    "results/validation_predictions.csv": "4fa4c7589525dec2703ae723c2ffe57d148eb191f798430ec0643926edefdcc5",
+    "results/validation_reproduction.json": "c6b922754e7e653bd039cb55569c1e846866398c597c0e3b90ca5567b4f9c3cc",
+    "serving/app.py": "b2327142ee6ea2b5d30e69875de9af527ae94af7e995a2f903822757088f40e7",
+    "serving/benchmark.py": "3ca6e03911e0c5b268c9793792f9e7f237d367bacb682b5ae272eb690b2c6ed6",
+    "serving/inference.py": "ee4a1339dac85848c2ad52b8cb73be15849339c7045b8e2f654b75597789d0f3",
+    "serving/schemas.py": "90c9d68590374c97c50689a94ec9f23d9a75a0c5662b7eb79d801423a793f807",
+    "src/data_pipeline.py": "5672b70bcc943a58925442ee5444847d26749ac0de1edfe33a8171d47a69a175",
+    "src/evaluate.py": "5f658d06622fe8d9d364a6e70fffa193770b2a356303a1d1db2220d7596dda37",
+    "src/final_evaluation.py": "1122218d82d27d6dbfe8c37a5956337da5e838ddd3ab51d912d20e27fc3eecda",
+    "src/threshold_analysis.py": "8afc7a5ad1f474d1cb6da71fa0fcb3106b2d0de611e7a3bd6370c75c25d477de",
+    "src/train.py": "c5f9a4cfdb3f94f27b1ae1860b9963662131fae0849f61a1f4c7e9480031fe96",
+    "src/verify_artifact.py": "a612723c7a28ebcf7084f05b73ab22318744f3d0b1acddef5eb80d66b1e16eb2",
+    "tests/test_api.py": "e8252ebeb3dbd398e1e0864e387727419090f4241c37182ddfa87a21c450b4be",
+    "tests/test_benchmark.py": "c4342bcedc03fbafce7bafe7f585971d138a1695ff9f7d333dda27b3cd4e0051",
+    "tests/test_final_evaluation.py": "7a6fb2e827033a76d544b4e8a899baa753265e2178591a49659ab4c7198c7891",
+    "tests/test_pipeline.py": "88d3280cd8fe493a4be577b2e9705e4a166f2d840ac690f75b7041b389d7b542",
+    "tests/test_threshold_analysis.py": "822824c7d39b7e304bdf951a98e75a1e9a3a442eb64a8291e247c1bcf0f47982",
+    "tests/test_training.py": "798a2159239fb8d67ea8b10ff2539446ddff97a71d448d9584606243e31c05a3"
+  },
+  "limitations": [
+    "Synthetic mix is not observed telecom traffic.",
+    "Client/server share hardware.",
+    "Fixed A/B/C order; caches, thermal state and background work may affect results.",
+    "Closed-loop, no fixed arrival-rate load or maximum sustainable-capacity claim.",
+    "One run per scenario; no statistical superiority established.",
+    "Loopback excludes remote networks, authentication, proxies and production infrastructure.",
+    "Client concurrency is not CPU utilization or server thread count; timed-out server work may continue briefly.",
+    "Observed startup includes polling delay and warm filesystem caches, not isolated deserialization time.",
+    "No externally established production SLA or monitoring alert thresholds."
+  ],
+  "preservation": {
+    "protected_files_checked": 51,
+    "changed_files": [],
+    "all_protected_files_unchanged": true,
+    "artifact_sha256_after": "adc9d0bc716f9a23fdb60e8d42b86c5c875647ee17646cb7fc8f9e02fc321275",
+    "artifact_checksum_matched": true
+  },
+  "finished_at_utc": "2026-12-01T14:59:03.231655+00:00",
+  "completed_scenarios": [
+    "A",
+    "B",
+    "C"
+  ]
+}
