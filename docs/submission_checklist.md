@@ -1,6 +1,6 @@
 # Submission checklist and publication procedure
 
-This is a preparation checklist, not a claim that publication or academic submission is complete. The technical implementation and accepted experimental outputs are frozen. No final PDF or new screenshot has been created during documentation.
+Public repository verification and independent clean archive checkout inference have passed. Academic submission is not yet complete. The technical implementation and accepted experimental outputs are permanently frozen for this assignment; this update corrects documentation status only. No final PDF or actual API screenshot has been created.
 
 ## Local deliverables
 
@@ -59,7 +59,7 @@ VS Code also reports an existing unused `np` import in the notebook. Its source 
 
 ## Public main discrepancies
 
-The read-only audit confirmed that [the repository](https://github.com/sidhimadan/telco-churn-ml-system) is public. Its 52 published files matched local Git blob hashes, but these **ten existing local files were missing from public main**:
+**Resolved historical finding.** The earlier read-only audit found 52 matching published files, with the following ten local files missing at that time. All ten have since been published and verified; they are not outstanding deliverables:
 
 1. [src/train.py](../src/train.py)
 2. [src/evaluate.py](../src/evaluate.py)
@@ -72,22 +72,33 @@ The read-only audit confirmed that [the repository](https://github.com/sidhimada
 9. [results/figures/validation_roc_curves.png](../results/figures/validation_roc_curves.png)
 10. [results/figures/validation_confusion_matrices.png](../results/figures/validation_confusion_matrices.png)
 
-The missing evaluation module would break serving imports in a clean clone. These files must be published as existing accepted deliverables, not regenerated. This is the audit's recorded state, not a claim that the discrepancy can never change.
+The then-missing evaluation module would have broken serving imports in a clean checkout. The accepted files were published without regeneration, together with the updated README, two documentation files and sanitized notebook.
 
-A post-documentation read-only public-tree check confirmed that all ten accepted files were still missing; the two new documentation files were absent and the public README was not the updated local version. Publication, including the notebook privacy correction, remains pending. No Git mutation was performed.
+Final unauthenticated verification of [the public repository](https://github.com/sidhimadan/telco-churn-ml-system) at technical implementation commit **26608684f4b5f6cbbd08a0eaa6a208e0515e6bfe** found **64/64 matching files, zero missing files and zero content discrepancies**. All **57 relative documentation links** were verified, and GitHub rendered the Mermaid architecture successfully. The public notebook contained the approved privacy redaction and no detected real home-directory paths. These checks describe that published commit before this documentation-only correction.
 
-- [ ] Publish the ten missing files plus the approved documentation and redacted notebook, after explicit publication approval.
-- [ ] Recheck public `main`, repository visibility and exact file contents after publication.
-- [ ] Verify clean-clone environment setup and existing-artifact inference without training/customer datasets.
-- [ ] Confirm that raw data, IDE settings, OS metadata, caches and logs remain excluded. The current ignore rules already cover them.
+- [x] Publish the ten originally missing files plus the approved documentation and redacted notebook; completed manually by the repository owner.
+- [x] Recheck public `main`, repository visibility and exact file contents: 64/64 matches at the verified commit.
+- [x] Verify independent existing-artifact inference from a clean archive checkout without the downloaded dataset or notebook execution.
+- [x] Confirm that raw data, IDE settings, OS metadata, caches and logs remain excluded; ignore rules unchanged.
+- [ ] Verify fresh-environment installation separately; reusing the existing compatible environment does not establish this.
 - [ ] Review sample-level prediction CSV redistribution and institutional academic-submission requirements; independent clearance has not been established.
 - [ ] Decide separately whether to add a licence for original code. No licence is added automatically.
 
-Git is unavailable in the agent execution environment because macOS developer tools are missing. Nothing was installed, committed, pushed or history-rewritten. The commands below are for later **manual execution with a working Git installation**, not actions already performed.
+### Accepted independent clean archive checkout
 
-## Exact manual publication procedure
+Git was unavailable in the Codex execution environment, so the **official GitHub archive for the exact verified commit** was downloaded into a separate temporary directory. This was not a Git clone, and no original project files were copied. All **64 downloaded files matched public Git blob hashes**.
 
-Do this only after review and explicit approval. Run from the repository root. Confirm that the current branch is `main`, origin is the intended repository, and there are no unrelated staged changes. If those conditions fail, stop; do not silently switch branches, reset, rebase or include someone else's changes.
+Python **3.12.11** and all **70 pinned dependencies** matched in the reused compatible Conda environment. Project imports resolved inside the temporary checkout; the raw dataset was absent. `python -m src.verify_artifact` passed with four synthetic records, unchanged fitted parameters and no warnings. Model version 1.0.0, threshold 0.3740078870345785, 19 raw predictors, 46 transformed features and the artifact checksum were preserved.
+
+The owned loopback-only server returned **HTTP 200** for health, the documented `demo-001` prediction, Swagger and OpenAPI. The exact score **0.4602501781327919** reproduced with absolute difference **0.0**; classification, threshold and version matched. An incomplete request returned **HTTP 422**. The server stopped, its listener closed and the temporary checkout was removed. All **67 original non-cache files remained unchanged** during that verification. See the [detailed verification record](reproducibility.md#accepted-publication-and-clean-archive-verification).
+
+This verifies archive-checkout inference with an existing compatible environment, **not fresh-environment installation**. No tests, models, API service, benchmark or monitoring experiment were rerun for this status correction. The three current documentation edits have not been committed or pushed by the agent.
+
+## Historical manual publication procedure — completed
+
+The following procedure is retained as the historical publication recipe for the original 14 deliverables, completed manually by the repository owner. It is not a pending instruction to restage technical files. No Git mutation or history rewrite was performed by the agent. Any later publication of this documentation-only correction requires separate approval.
+
+The original pre-publication checks required the repository root, branch `main`, the intended origin and no unrelated staged changes. The recorded commands were:
 
 ```bash
 git status --short
@@ -98,7 +109,7 @@ git ls-remote origin refs/heads/main
 git log -1 --oneline
 ```
 
-If remote changes need reconciliation, review them first. Do not force-push. Stage exactly the approved four edited/new deliverables and ten missing files, rather than using `git add .`:
+The historical procedure staged exactly the four documentation/privacy deliverables and ten then-missing files, rather than using `git add .`:
 
 ```bash
 git add -- \
@@ -123,9 +134,9 @@ git diff --cached --check
 git diff --cached
 ```
 
-Review the staged set and confirm that no production artifact, metadata, accepted technical code content, test logic, requirements, dataset or older experiment result was changed. The ten missing files are additions of their accepted bytes, not new experiments. Ignore rules are unchanged. Do not commit if unrelated staged files are present.
+The staged set was reviewed to exclude unrelated changes, production artifact changes and modifications to accepted technical code, tests, requirements, dataset or prior results. The ten then-missing files were additions of their accepted bytes, not new experiments. Ignore rules were unchanged.
 
-Only after that review:
+The recorded commit and remote-verification commands were:
 
 ```bash
 git commit -m "Document reproducibility and complete submission files"
@@ -134,7 +145,7 @@ git rev-parse HEAD
 git ls-remote origin refs/heads/main
 ```
 
-Compare the local and remote commit IDs, then inspect the public files. Removing the notebook's current saved path does not remove it from earlier public commits; no history rewrite is proposed.
+Local and remote commit IDs were subsequently confirmed equal to the verified commit, and public file verification passed. Removing the notebook's current saved path does not remove it from earlier public commits; no history rewrite is proposed.
 
 ## Manual demonstration and academic submission
 
@@ -144,6 +155,7 @@ Compare the local and remote commit IDs, then inspect the public files. Removing
 - [ ] Use genuine screenshots, not fabricated examples; avoid private local paths or unrelated personal details in screenshots.
 - [ ] Prepare one consolidated technical PDF; do not submit the README in place of the report.
 - [ ] Use the recommended **6–10-page** length, with balanced coverage of all five rubric criteria.
+- [ ] Complete the final rubric review against all five assignment criteria; technical verification is not a substitute for report review.
 - [ ] Include a clickable public repository link on the **title page and in Section 6**.
 - [ ] Confirm and use the exact assignment/LMS-required PDF filename. **Not yet verified; no filename is invented here.**
 - [ ] Check PDF readability, figure labels, clickable links and consistency with full-precision structured results.

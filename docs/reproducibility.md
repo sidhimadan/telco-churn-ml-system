@@ -17,15 +17,16 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Environment setup was completed previously. A new clean-machine installation has not been tested during documentation. The requirements include platform-oriented notebook/development packages; cross-platform installation is not certified. Keep exact Python and dependency versions for artifact compatibility. Preserve source-file line endings: runtime checks compare source bytes, not just semantic equivalence.
+Environment setup was completed previously. The independent clean archive checkout reused that compatible environment; a fresh-environment installation remains unverified. The requirements include platform-oriented notebook/development packages; cross-platform installation is not certified. Keep exact Python and dependency versions for artifact compatibility. Preserve source-file line endings: runtime checks compare source bytes, not just semantic equivalence.
 
-The public-main audit found ten missing files, listed in the [checklist](submission_checklist.md#public-main-discrepancies). Complete that publication step before treating a fresh public clone as a reproducible copy.
+The earlier ten-file publication discrepancy is **resolved**, as recorded in the [checklist](submission_checklist.md#public-main-discrepancies). Public verification and independent clean archive checkout inference passed at technical implementation commit **26608684f4b5f6cbbd08a0eaa6a208e0515e6bfe**. The technical implementation is permanently frozen for this assignment.
 
-After publication, a fresh checkout can be obtained with the following commands using a working Git installation. This clean-clone workflow has not yet been executed for submission verification:
+With a working Git installation, a checkout pinned to that verified commit can be obtained as follows. This Git-clone recipe was not executed in the Codex environment; the completed verification used the official GitHub archive instead:
 
 ```bash
 git clone https://github.com/sidhimadan/telco-churn-ml-system.git
 cd telco-churn-ml-system
+git checkout --detach 26608684f4b5f6cbbd08a0eaa6a208e0515e6bfe
 ```
 
 | Command or workflow | Evidence status |
@@ -35,9 +36,41 @@ cd telco-churn-ml-system
 | Default benchmark and monitoring demonstrations | Previously executed and accepted; do not repeat merely to read results. |
 | Consolidated regression command | Documentation-phase run; actual outcome is in the checklist. |
 | Alternative-directory workflows B and C below | Source-inspected recipes; not executed during documentation. |
-| Clean-clone installation/inference and new screenshots | Still pending. |
+| Public repository verification and independent clean archive checkout inference | Executed and accepted at the verified commit; details below. |
+| Fresh-environment installation and actual API screenshots | Still unverified/pending; not established by archive checkout verification. |
 
 Inspection of a function signature is not an execution result. In particular, the alternative historical workflow below is not a newly verified full-pipeline run.
+
+### Accepted publication and clean archive verification
+
+The read-only public repository check confirmed unauthenticated access and the expected commit **26608684f4b5f6cbbd08a0eaa6a208e0515e6bfe**: **64/64 files matched**, with **zero missing files and zero content discrepancies**. All **57 relative documentation links** resolved, and the Mermaid diagram rendered successfully on GitHub. These results describe that commit before the present documentation-only status correction.
+
+Git was unavailable in the Codex execution environment because its macOS developer toolchain was unavailable. The verification therefore downloaded the official GitHub archive for the exact commit from:
+
+```text
+https://codeload.github.com/sidhimadan/telco-churn-ml-system/zip/26608684f4b5f6cbbd08a0eaa6a208e0515e6bfe
+```
+
+This was a **clean archive checkout, not a Git clone**. It was extracted into a separate temporary directory outside the original project; no original project files were copied into it. All **64 downloaded files matched public Git blob hashes** before execution.
+
+| Verification | Accepted observed result |
+|---|---|
+| Environment | Existing compatible `telco-churn` Conda environment reused; Python 3.12.11 and all 70 pinned dependencies matched. No installation or upgrade. |
+| Import isolation | Project imports resolved inside the temporary checkout, with inherited `PYTHONPATH`/`PYTHONHOME` removed. Training and threshold-analysis modules were not imported. |
+| Dataset and notebook | Raw dataset absent; no dataset download, notebook execution, fitting or model reconstruction. |
+| Artifact command | `python -m src.verify_artifact` passed from the checkout; four synthetic records succeeded, fitted parameters unchanged, no warnings. |
+| Artifact contract | Version 1.0.0; 19 raw predictors and 46 transformed features; exact threshold 0.3740078870345785; checksum matched metadata. |
+| Live service | Owned Uvicorn process on `127.0.0.1:8765`, checked available before startup; one worker, no reload, access logging disabled. |
+| Health | HTTP 200; ready, model `logistic_balanced`, version 1.0.0. |
+| Synthetic prediction | Complete documented `demo-001` request returned HTTP 200; score **0.4602501781327919**, absolute difference **0.0** from the accepted score, within `1e-12`. Prediction 1, label Yes, exact metadata threshold and version matched; `probability_calibrated=false`. |
+| Invalid request | `{"tenure":12}` returned HTTP 422 with sanitized required-field validation errors. |
+| Swagger and OpenAPI | Both HTTP 200; Swagger HTML referenced `/openapi.json`; OpenAPI 3.1.0 exposed the expected endpoints, 19 required predictors, optional customerID and forbidden extra fields. |
+| Cleanup | Owned server stopped and listener closed; temporary checkout removed. |
+| Preservation | All 64 checkout files stayed unchanged during inference; all **67 original non-cache files remained unchanged** during that verification. |
+
+The artifact SHA-256 was `adc9d0bc716f9a23fdb60e8d42b86c5c875647ee17646cb7fc8f9e02fc321275`. Integrity does not establish authenticity: trusted joblib loading is still required. This was a small inference smoke verification, not another benchmark, regression suite, held-out evaluation or monitoring experiment. No execution warnings occurred.
+
+This establishes checkout portability **using an existing compatible environment**. It does not establish fresh-environment installation, a tested Git clone, cross-platform compatibility or screenshot capture. No service or technical workflow was rerun for the present documentation-only status correction.
 
 ## Dataset ingestion and identity
 
@@ -220,7 +253,7 @@ Monitoring reloads only the original training population for references/scenario
 conda run -n telco-churn python -m pytest tests -v
 ```
 
-This is the approved command for one consolidated documentation-phase execution. Record its actual collection, module results, warnings and elapsed time; do not derive a current total from old cache entries or add previous phase counts.
+The approved consolidated documentation-phase execution already completed: **339 collected, 339 passed, 0 failed, 0 skipped, 1 retained warning, 92.27 seconds**. The module breakdown is in the checklist. It was not rerun for the clean archive checkout or this status correction.
 
 The suite requires the local dataset, saved EDA notebook, accepted experiment records and production artifact pair. Dataset integration tests deliberately fail if the CSV is missing. Two real-data preprocessing cases fit new preprocessors on training and transform validation/test predictors to check dimensions and unchanged learned statistics; they do not evaluate production classifier performance. Other model fits and serialization use synthetic data and temporary directories. API integration reads the accepted artifact without fitting, and benchmark mechanics use test doubles rather than a new load test.
 
@@ -230,17 +263,17 @@ The accepted non-blocking Starlette TestClient deprecation warning remains visib
 
 1. Start the service using workflow A, then open `http://127.0.0.1:8000/docs`.
 2. Capture both endpoint names and the expanded `/health` response: HTTP 200, ready, model `logistic_balanced`, version `1.0.0`.
-3. In `/predict`, use the complete `demo-001` JSON from the [README example](../README.md#api-contract-and-demonstration). Capture the submitted synthetic request and actual HTTP 200 response. A newly observed last-bit score difference should not be edited away; the README labels its response as the earlier observation.
+3. In `/predict`, use the complete `demo-001` JSON from the [README example](../README.md#api-contract-and-demonstration). Capture the submitted synthetic request and actual HTTP 200 response. The accepted score was also reproduced by the independent archive checkout; any newly observed last-bit difference should not be edited away.
 4. Optionally submit `{"tenure":12}` to capture HTTP 422. To demonstrate malformed numeric input instead, keep the complete record but set `MonthlyCharges` to `"invalid"`.
 5. Keep screenshots genuine and readable; crop irrelevant browser/terminal personal details without altering response content. Three screenshots are sufficient: Swagger/health, successful prediction, and optional validation failure.
 6. Stop the server with Ctrl+C. These are manual smoke demonstrations, not formal latency measurements.
 
-No screenshots or new HTTP responses were generated during documentation. Clean-clone inference remains a separate pending verification after publication.
+Actual API screenshots remain pending. The separately approved clean archive checkout produced the accepted HTTP verification above, but no screenshots; no new HTTP requests were made during this documentation-only status correction. Exact submission filename confirmation, the final academic PDF and final rubric review also remain pending.
 
 ## Data, licensing and history
 
 The raw CSV stays ignored. [Validation predictions](../results/validation_predictions.csv) contain sample identifiers, true labels and scores for five configurations; [test predictions](../results/test_predictions.csv) contain identifiers, labels, scores and both predefined classifications. Their publication is a deliberate disclosure of sample-level outputs, not aggregate anonymization.
 
-Attribute [IBM's dataset source](https://github.com/IBM/watsonx-ai-samples/tree/master/cpd4.5/data/customer_churn) and its [upstream repository licence](https://github.com/IBM/watsonx-ai-samples/blob/master/LICENSE). No dataset-specific licence or institutional redistribution clearance is invented here. No licence for this project's original code has been added. Resolve any applicable redistribution or academic-submission concerns before publication.
+Attribute [IBM's dataset source](https://github.com/IBM/watsonx-ai-samples/tree/master/cpd4.5/data/customer_churn) and its [upstream repository licence](https://github.com/IBM/watsonx-ai-samples/blob/master/LICENSE). No dataset-specific licence or institutional redistribution clearance is invented here. No licence for this project's original code has been added. The outputs are already public, but dataset redistribution and institutional review remain pending; publication does not establish clearance.
 
 The notebook redaction changes the current saved file only. It does not erase previously published copies or rewrite Git history.

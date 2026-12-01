@@ -4,7 +4,9 @@ An MSc Data Science and AI project for BITS Pilani's **Machine Learning Model En
 
 Repository: [sidhimadan/telco-churn-ml-system](https://github.com/sidhimadan/telco-churn-ml-system).
 
-See the [reproducibility guide](docs/reproducibility.md) for safe rerun instructions and the [submission checklist](docs/submission_checklist.md) for outstanding publication and academic-submission checks.
+See the [reproducibility guide](docs/reproducibility.md) for verification evidence and safe rerun instructions, and the [submission checklist](docs/submission_checklist.md) for remaining academic-submission tasks. The technical implementation is permanently frozen for this assignment.
+
+Verified technical implementation commit: **26608684f4b5f6cbbd08a0eaa6a208e0515e6bfe**. Unauthenticated public repository verification found **64/64 matching files, zero missing files and zero content discrepancies**. All **57 relative documentation links** were verified, and GitHub rendered the Mermaid architecture successfully. These checks describe that published commit, before this documentation-only status correction.
 
 ## Problem and dataset
 
@@ -20,7 +22,7 @@ The class-weighted score is **not calibrated**: a score of 0.70 is not verified 
 
 Source: [IBM's original 21-column CSV](https://github.com/IBM/watsonx-ai-samples/blob/master/cpd4.5/data/customer_churn/WA_FnUseC_TelcoCustomerChurn.csv), downloaded by [data/fetch_data.py](data/fetch_data.py). The upstream repository publishes an [Apache-2.0 licence](https://github.com/IBM/watsonx-ai-samples/blob/master/LICENSE); no separate dataset-specific notice was identified in that directory. This is attribution, not a claim of independently cleared redistribution rights or a licence for this project's original code.
 
-The raw CSV is excluded from Git. Saved validation/test prediction CSVs contain **IBM sample customer identifiers, true labels and prediction outputs**; they are not anonymized aggregate reports. Redistribution and institutional requirements still need review before final publication.
+The raw CSV is excluded from Git. Saved validation/test prediction CSVs contain **IBM sample customer identifiers, true labels and prediction outputs**; they are not anonymized aggregate reports. These outputs are published, but dataset redistribution and institutional review remain unresolved; publication does not establish clearance.
 
 Data-quality checks found no duplicate records/IDs or explicit nulls, but 11 blank `TotalCharges` values, all at zero tenure. Deterministic cleaning converts charges to numbers and fills those conditional blanks with zero, assuming no accrued charges. Other missing numbers use training-fitted median imputation; categorical values use training-fitted mode imputation and unknown-safe one-hot encoding. Valid outliers are retained.
 
@@ -113,6 +115,10 @@ python -m uvicorn serving.app:app --host 127.0.0.1 --port 8000 --workers 1 --no-
 ```
 
 Open [Swagger UI](http://127.0.0.1:8000/docs), or call `GET /health` and `POST /predict`. Use one worker, no reload, and loopback networking for the documented local setup. Stop with Ctrl+C.
+
+Independent clean archive checkout inference verification **passed** at the verified commit. Git was unavailable in the Codex execution environment, so the official GitHub archive—not a Git clone—was used. All 64 downloaded files matched public Git blob hashes. Python 3.12.11 and all 70 pins matched in the reused compatible Conda environment, project imports resolved inside the temporary checkout, and the raw dataset was absent. Artifact verification succeeded for four synthetic records without fitting or notebook execution.
+
+The isolated service returned HTTP 200 for health, prediction, Swagger and OpenAPI; an incomplete request returned 422. The documented `demo-001` score reproduced exactly as **0.4602501781327919**, with absolute difference **0.0** and matching classification, threshold and model version. The temporary server and checkout were cleaned up, and all 67 original non-cache files remained unchanged during that verification. See the [detailed verification record](docs/reproducibility.md#accepted-publication-and-clean-archive-verification). This verifies checkout portability with an existing compatible environment; **fresh-environment installation remains unverified**.
 
 ## Experimental workflow and model choice
 
@@ -210,7 +216,7 @@ curl -i http://127.0.0.1:8000/predict \
   }'
 ```
 
-Previously observed **live HTTP 200** response for `demo-001` (not a new request in the documentation phase):
+Previously observed **live HTTP 200** response for `demo-001`, also reproduced exactly during the independent clean archive checkout verification (no API rerun during this status correction):
 
 ```json
 {
@@ -285,4 +291,4 @@ conda run -n telco-churn python -m pytest tests -v
 
 The documentation-phase consolidated run collected **339 tests: 339 passed, 0 failed, 0 skipped**, in **92.27 seconds**, with one retained Starlette TestClient deprecation warning. The full suite requires the downloaded CSV, saved notebook, production artifact pair and accepted experiment records. It includes real-data preprocessing integration checks and synthetic classifier fits/temporary serialization, but does not refit the production model or rerun its final test evaluation. Missing dataset integration inputs fail rather than skip. Dependencies were not upgraded to hide the warning. The module breakdown is recorded in the [submission checklist](docs/submission_checklist.md).
 
-Limitations include cross-sectional data and unverified prediction-time availability, one fixed split, no temporal validation or calibration, illustrative costs, synthetic monitoring/benchmark workloads and no demonstrated retention effectiveness. The API is a local single-record service with no authentication, database or cloud infrastructure. Clean-clone verification, screenshots, redistribution/institutional review and the final PDF remain explicit submission tasks.
+Limitations include cross-sectional data and unverified prediction-time availability, one fixed split, no temporal validation or calibration, illustrative costs, synthetic monitoring/benchmark workloads and no demonstrated retention effectiveness. The API is a local single-record service with no authentication, database or cloud infrastructure. Fresh-environment installation remains unverified. Actual API screenshots, dataset redistribution and institutional review, exact submission filename confirmation, the final academic PDF and final rubric review remain pending.
